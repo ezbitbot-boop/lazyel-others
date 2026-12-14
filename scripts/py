@@ -1,0 +1,19 @@
+#!/bin/sh
+# py — venv 인지 python 리졸버 (POSIX)
+# 스킬·스크립트가 `python`을 부르기 전에 이 래퍼를 거치면,
+# install.sh가 PEP 668로 만든 .venv 설치분을 자동으로 찾는다.
+# 우선순위: $LAZYEL_OTHERS_PYTHON > lazyel-others/.venv > ~/.lfenv > 시스템 python3
+# 옛 이름 $LO_PYTHON은 0.6 한 버전 동안만 읽고, 쓸 때마다 새 이름을 알린다.
+D="$(cd "$(dirname "$0")/.." && pwd)"
+if [ -n "${LAZYEL_OTHERS_PYTHON:-}" ]; then
+  exec "$LAZYEL_OTHERS_PYTHON" "$@"
+elif [ -n "${LO_PYTHON:-}" ]; then
+  printf '%s\n' '[lazyel-others] LO_PYTHON은 옛 이름이다. LAZYEL_OTHERS_PYTHON으로 바꾼다 (0.7에서 읽지 않는다).' >&2
+  exec "$LO_PYTHON" "$@"
+elif [ -x "$D/.venv/bin/python" ]; then
+  exec "$D/.venv/bin/python" "$@"
+elif [ -x "$HOME/.lfenv/bin/python" ]; then
+  exec "$HOME/.lfenv/bin/python" "$@"
+else
+  exec python3 "$@"
+fi

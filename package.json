@@ -1,0 +1,23 @@
+{
+  "name": "lazyel-others",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Lazyel companion plugin for Korean document processing (HWP/HWPX), Legal-Tech evidence stamping, Humanize KR AI writing refinement, and external MCP tools.",
+  "author": "owner-org",
+  "bin": {
+    "lazyel-others": "bin/lazyel-others",
+    "lazyothers": "bin/lazyothers"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "python": ">=3.12"
+  },
+  "keywords": ["lazyel", "antigravity", "antigravity-plugin", "mcp", "kordoc", "context7", "hwpx", "hwp", "court-evidence", "legal-tech", "humanize-korean", "im-not-ai", "korean-writing"],
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "setup": "node scripts/sync-mcp.mjs",
+    "sync": "node scripts/sync-mcp.mjs",
+    "test": "node scripts/run_tests.mjs"
+  }
+}

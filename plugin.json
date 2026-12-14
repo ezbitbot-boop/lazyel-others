@@ -1,0 +1,36 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lazyel-others",
+  "displayName": "Lazyel Others",
+  "version": "0.6.0",
+  "description": "Lazyel companion plugin for Korean legal documents: HWP/HWPX/PDF parsing, court evidence stamping and binders, PII masking, legal drafts (lawyer review required) and Korean prose rewriting.",
+  "suggestedPrompts": [
+    "/legal-draft-builder 사실관계 메모로 소장 초안을 만들고 lazyel-others check로 확인해 줘",
+    "/court-evidence-stamper 갑호증 PDF에 전자소송 표찰을 찍어 줘",
+    "/korean-pii-masker 제출본의 주민등록번호와 전화번호를 가려 줘"
+  ],
+  "author": {
+    "name": "owner-org",
+    "url": "https://github.com/owner-org"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "lazyel",
+    "antigravity",
+    "antigravity-plugin",
+    "mcp",
+    "kordoc",
+    "context7",
+    "hwpx",
+    "hwp",
+    "court-evidence",
+    "legal-tech",
+    "humanize-korean",
+    "im-not-ai",
+    "korean-writing"
+  ],
+  "skills": "./skills",
+  "extensions": {
+    "lazyel": { "contract": 1, "role": "addon", "manifest": "./lazyel.addon.json" }
+  }
+}

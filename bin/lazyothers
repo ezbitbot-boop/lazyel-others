@@ -1,0 +1,25 @@
+#!/bin/sh
+# lazyothers — 옛 이름 별칭. 0.6 한 버전 동안만 남긴다 (0.7에서 지운다).
+# 새 이름을 stderr로 알리고 같은 인자로 bin/lazyel-others를 부른다. 종료 코드는 그대로 넘긴다.
+set -eu
+
+SCRIPT="$0"
+case "$SCRIPT" in
+  */*) ;;
+  *) SCRIPT="$(command -v "$SCRIPT")" ;;
+esac
+LINKS=0
+while [ -L "$SCRIPT" ]; do
+  LINKS=$((LINKS + 1))
+  [ "$LINKS" -le 40 ] || { printf '%s\n' 'Symlink chain too long' >&2; exit 2; }
+  DIR="$(CDPATH= cd -P "$(dirname "$SCRIPT")" && pwd)"
+  TARGET="$(readlink "$SCRIPT")"
+  case "$TARGET" in
+    /*) SCRIPT="$TARGET" ;;
+    *) SCRIPT="$DIR/$TARGET" ;;
+  esac
+done
+BIN="$(CDPATH= cd -P "$(dirname "$SCRIPT")" && pwd)"
+
+printf '%s\n' '[lazyel-others] `lazyothers`는 옛 이름이다. `lazyel-others`로 바꾼다 (이 별칭은 0.7에서 없어진다).' >&2
+exec "$BIN/lazyel-others" "$@"

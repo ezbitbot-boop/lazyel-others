@@ -1,0 +1,17 @@
+{
+  "contract": 1,
+  "id": "lazyel-others",
+  "version": "0.6.0",
+  "requires": { "lazyel": ">=0.1.0 <1.0.0", "optional": true },
+  "provides": ["legal.case_search", "legal.factuality", "evidence.web_capture", "evidence.financial_flow", "evidence.integrity", "evidence.db_query"],
+  "routing": "./lazyel/routing.json",
+  "protected": {
+    "kinds": ["legal_draft", "ruling", "legal_check", "court_bundle", "pii", "evidence_capture", "financial_flow"],
+    "signals": ["고소장", "준비서면", "답변서", "증거설명서", "갑호증", "을호증", "판결문", "주민등록번호"]
+  },
+  "state": { "dir": ".lazyel-others", "env": "LAZYEL_OTHERS_" },
+  "alwaysOn": {
+    "rulesBytes": 0,
+    "sessionLine": "Lazyel Others: 한국어 법률 문서 도구. 법률 산출물은 초안이고 완료 확인은 lazyel-others check"
+  }
+}

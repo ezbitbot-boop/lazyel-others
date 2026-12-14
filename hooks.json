@@ -1,0 +1,42 @@
+{
+	"lazyel-others": {
+		"PostToolUse": [
+			{
+				"matcher": "^(write_to_file|WriteToFile|write_file|WriteFile|edit_file|replace_file_content|ReplaceFileContent|multi_replace_file_content|apply_patch|write|Write|edit|Edit|multi_edit|multiedit|MultiEdit|search_replace|SearchReplace|str_replace|StrReplace)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node ./scripts/legal_factuality_guard.mjs",
+						"timeout": 5,
+						"statusMessage": "Lazyel Others: Legal factuality guard (조문/판례 날조 검증)",
+						"failurePolicy": "FAIL_CLOSED"
+					}
+				]
+			},
+			{
+				"matcher": "^(Bash|bash|shell|Shell|run_command|RunCommand|terminal|Terminal|execute|Execute|execute_command)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node ./scripts/legal_factuality_guard.mjs",
+						"timeout": 5,
+						"statusMessage": "Lazyel Others: Legal factuality guard (bash 리다이렉트 쓰기 포함)",
+						"failurePolicy": "FAIL_CLOSED"
+					}
+				]
+			},
+			{
+				"matcher": "^(mcp__.*|.*generate_document.*|.*fill_form.*)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node ./scripts/legal_factuality_guard.mjs",
+						"timeout": 5,
+						"statusMessage": "Lazyel Others: Legal factuality guard (MCP 문서 생성 포함)",
+						"failurePolicy": "FAIL_CLOSED"
+					}
+				]
+			}
+		]
+	}
+}
